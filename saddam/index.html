@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكنلونجيا | مؤسسة أبناء عبد الله عمر للتجارة العامة</title>
+    
+    <style>
+        /* ---------------------------------------------------- */
+        /* التنسيقات العامة والأساسية */
+        /* ---------------------------------------------------- */
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #1a1a2e;
+            color: #f4f4f9;
+            text-align: right;
+            scroll-behavior: smooth;
+        }
+
+        .services-container, .why-us-container, .contact-info {
+            padding: 80px 50px;
+            text-align: center;
+            margin-bottom: 2px;
+        }
+        
+        .notification-bar {
+            background-color: #00c7e2;
+            color: #1a1a2e;
+            text-align: center;
+            padding: 12px 0;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 0 10px rgba(0, 199, 226, 0.5);
+        }
+
+        /* ---------------------------------------------------- */
+        /* الترويسة والتنقل */
+        /* ---------------------------------------------------- */
+        header {
+            background-color: #004d99;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #ffaa00;
+            text-shadow: 1px 1px 3px rgba(255, 170, 0, 0.7);
+        }
+        .lang-switch {
+            background-color: #ffaa00;
+            color: #1a1a2e;
+            border: none;
+            padding: 8px 15px;
+            margin-left: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .lang-switch:hover {
+            background-color: #fff;
+            color: #004d99;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            margin-right: 25px;
+            padding: 5px 0;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        nav ul li a:hover {
+            color: #00c7e2;
+            border-bottom: 2px solid #ffaa00;
+        }
+
+        /* ---------------------------------------------------- */
+        /* 1. القسم الرئيسي (Hero Section) - *صورة الخلفية هنا* */
+        /* ---------------------------------------------------- */
+        .hero {
+            /* ** يجب وضع مسار صورة الخلفية للقسم الرئيسي هنا ** */
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url(saddam8.jpg) no-repeat center center/cover;
+            color: white;
+            padding: 150px 30px;
+            text-align: center;
+            border-bottom: 3px solid #ffaa00;
+        }
+        .hero h1 {
+            font-size: 60px;
+            margin-bottom: 20px;
+            color: #00c7e2;
+            text-shadow: 0 0 10px #00c7e2, 0 0 20px #00c7e2;
+        }
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+        #cta-button {
+            background-color: #ffaa00;
+            color: #1a1a2e;
+            border: none;
+            padding: 18px 50px;
+            font-size: 22px;
+            cursor: pointer;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.4s;
+            box-shadow: 0 0 15px rgba(255, 170, 0, 0.6);
+        }
+        #cta-button:hover {
+            background-color: #00c7e2;
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #00c7e2;
+        }
+
+        h2 {
+            color: #ffaa00;
+            font-size: 40px;
+            margin-bottom: 50px;
+            border-bottom: 3px solid #00c7e2;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        /* ---------------------------------------------------- */
+        /* 2. قسم الخدمات (Services Section) - *صورة الخلفية هنا* */
+        /* ---------------------------------------------------- */
+        .services-container {
+            /* ** يجب وضع مسار صورة الخلفية لقسم الخدمات هنا ** */
+            background: linear-gradient(rgba(36, 36, 62, 0.85), rgba(36, 36, 62, 0.85)), 
+                        url(saddam9.jpg) no-repeat center center/cover;
+            color: #f4f4f9; 
+        }
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+        }
+        .service-card {
+            background-color: rgba(26, 26, 46, 0.9); /* لشفافية البطاقات فوق الخلفية */
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(0, 199, 226, 0.2);
+            text-align: right;
+            border-right: 5px solid #00c7e2;
+            transition: transform 0.4s, box-shadow 0.4s;
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 0 25px rgba(0, 199, 226, 0.7), 0 0 5px rgba(255, 170, 0, 0.5);
+        }
+
+        /* ---------------------------------------------------- */
+        /* أغلفة صور البطاقات الخمس - *مسارات الصور هنا* */
+        /* ---------------------------------------------------- */
+        .card-cover {
+            width: 100%;
+            height: 150px; 
+            border-radius: 10px;
+            margin-bottom: 20px;
+            background-size: cover;
+            background-position: center;
+            border: 2px solid #ffaa00;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ضع مسار صورة كل بطاقة هنا (مثلاً: url('images/maintenance.jpg')) */
+        .card-cover-1 { background-image: url(saddam6.jpg); } 
+        .card-cover-2 { background-image: url(saddam2.jpg); } 
+        .card-cover-3 { background-image: url(saddam3.jpg); } 
+        .card-cover-4 { background-image: url(saddam4.jpg); } 
+        .card-cover-5 { background-image: url(saddam5.jpg); } 
+        
+        .service-card h3 {
+            color: #ffaa00;
+            margin-top: 0;
+            font-size: 24px;
+        }
+        .service-card p {
+            color: #ccc;
+            flex-grow: 1;
+        }
+
+        .action-button {
+            display: block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            background-color: #ffaa00;
+            color: #1a1a2e;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+            box-shadow: 0 0 10px rgba(255, 170, 0, 0.5);
+        }
+        .service-card:hover .action-button {
+             background-color: #00c7ee;
+             color: white;
+             box-shadow: 0 0 15px #00c7e2;
+        }
+
+
+        /* ---------------------------------------------------- */
+        /* 3. قسم "لماذا تختارنا" (Why Us) - *صورة الخلفية هنا* */
+        /* ---------------------------------------------------- */
+        .why-us-container {
+            /* ** يجب وضع مسار صورة الخلفية لقسم لماذا تختارنا هنا ** */
+            background: linear-gradient(rgba(51, 51, 85, 0.85), rgba(51, 51, 85, 0.85)), 
+                        url(saddam7.jpg.jpg) no-repeat center center/cover;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        .feature-card {
+            background-color: #24243e;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border-bottom: 4px solid transparent;
+            transition: border-bottom-color 0.4s;
+        }
+        .feature-card:nth-child(1) { border-bottom-color: #ffaa00; }
+        .feature-card:nth-child(2) { border-bottom-color: #00c7e2; }
+        .feature-card:nth-child(3) { border-bottom-color: #28a745; }
+        .feature-card:nth-child(4) { border-bottom-color: #dc3545; }
+        
+        .feature-card h4 {
+            color: #00c7e2;
+            font-size: 20px;
+            margin-top: 10px;
+        }
+        .feature-card p {
+            color: #ccc;
+        }
+
+        /* ---------------------------------------------------- */
+        /* قسم الاتصال والتذييل */
+        /* ---------------------------------------------------- */
+        .contact-info {
+            background-color: #1a1a2e;
+            border-top: 2px solid #004d99;
+        }
+        .contact-link, .whatsapp-link {
+            text-decoration: none;
+            font-weight: bold;
+            padding: 6px 10px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 5px 5px;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+        .contact-link {
+            background-color: #ffaa00;
+            color: #1a1a2e;
+            box-shadow: 0 0 5px rgba(255, 170, 0, 0.5);
+        }
+        .whatsapp-link {
+            background-color: #28a745;
+            color: white;
+            box-shadow: 0 0 5px rgba(40, 167, 69, 0.7);
+        }
+        .phones p {
+            font-size: 18px;
+            margin: 15px 0;
+            font-weight: bold;
+            color: #f4f4f9;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .phones p strong {
+            color: #ffaa00;
+            margin-left: 10px;
+        }
+        .contact-info h3 {
+            color: #00c7e2;
+        }
+        footer {
+            background-color: #000;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            font-size: 14px;
+            border-top: 3px solid #ffaa00;
+        }
+        .developer-credit {
+            color: #00c7e2;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        
+        /* ---------------------------------------------------- */
+        /* التجاوبية (Media Queries) */
+        /* ---------------------------------------------------- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 15px 15px;
+            }
+            .hero h1 {
+                font-size: 40px;
+            }
+            .services-container, .why-us-container, .contact-info {
+                padding: 40px 15px;
+            }
+            .service-grid, .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            /* تنسيق القائمة الرئيسية للجوال */
+            nav ul {
+                justify-content: space-around;
+                flex-wrap: wrap;
+            }
+            nav ul li a {
+                margin-right: 0;
+                font-size: 14px;
+                padding: 5px 8px;
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+            nav ul li a span {
+                margin-left: 0;
+                margin-bottom: 2px;
+                font-size: 1.5em;
+            }
+            
+            /* تنسيق روابط الاتصال للجوال */
+            .phones p {
+                font-size: 16px;
+                flex-direction: column;
+                align-items: flex-start;
+                text-align: right;
+            }
+            .contact-link, .whatsapp-link {
+                width: 95%;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="notification-bar">
+        ⚡ عرض خاص: خصم 10% على جميع خدمات تركيب الشبكات حتى نهاية هذا الشهر!
+    </div>
+
+    <header>
+        <div class="header-left">
+ <div class="logo">مؤسسة أبناء عبد الله عمر للتجارة العام     </div>
+            <button class="lang-switch" onclick="alert('سيتم تحويلك إلى نسخة الموقع الفرنسية (FR)')">
+                
+            </button>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">🏠 الرئيسية</a></li>
+                <li><a href="#services">🛠 خدماتنا</a></li>
+                <li><a href="#why-us">🌟 لماذا نحن؟</a></li>
+                <li><a href="#contact">📞 اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>حلول تقنية متكاملة. *اطلب وحل مشكلتك* الآن!</h1> 
+        <p>مؤسسة أبناء عبد الله عمر للتجارة العامة - خبرة في الصيانة، البرمجة، والشبكات.</p>
+        <a href="#services" id="cta-button">تصفح خدماتنا</a> 
+    </section>
+
+    <section id="services" class="services-container">
+        <h2>🛠 خدماتنا الأساسية (Nos Services)</h2>
+        <div class="service-grid">
+            
+            <a href="https://forms.gle/xns5cXJLjD8x14kQ7" target="_blank" class="service-link">
+                <div class="service-card">
+                    <div class="card-cover card-cover-1"></div>
+                    <div>
+                        <h3>صيانة وإصلاح الأجهزة (حل مشكلة العطل)</h3>
+                        <p>تشخيص وإصلاح الأعطال لكافة الأجهزة المكتبية والمحمولة بضمان.</p>
+                    </div>
+                    <span class="action-button">اضغط هنا لحل مشكلتك</span>
+                </div>
+            </a>
+            
+            <a href="https://forms.gle/xns5cXJLjD8x14kQ7" target="_blank" class="service-link">
+                <div class="service-card">
+                    <div class="card-cover card-cover-2"></div>
+                    <div>
+                        <h3>برمجة وتطوير (اطلب مشروعك التقني)</h3>
+                        <p>تطوير حلول برمجية مخصصة للشركات والأفراد لتلبية احتياجاتهم.</p>
+                    </div>
+                    <span class="action-button">اضغط هنا لطلب مشروعك</span>
+                </div>
+            </a>
+            
+            <a href="https://forms.gle/xns5cXJLjD8x14kQ7" target="_blank" class="service-link">
+                <div class="service-card">
+                    <div class="card-cover card-cover-3"></div>
+                    <div>
+                        <h3>تركيب شبكات (تأمين الاتصال وحل مشكلة الشبكة)</h3>
+                        <p>تصميم وتركيب وإدارة شبكات الحاسوب السلكية واللاسلكية لعمل مستقر.</p>
+                    </div>
+                    <span class="action-button">اضغط هنا لطلب المعاينة</span>
+                </div>
+            </a>
+            
+            <a href="https://forms.gle/xns5cXJLjD8x14kQ7" target="_blank" class="service-link">
+                <div class="service-card">
+                    <div class="card-cover card-cover-4"></div>
+                    <div>
+                        <h3>تنزيل أنظمة (حل مشكلة بطء النظام)</h3>
+                        <p>تنصيب نظام التشغيل Windows، وضبط التعريفات، وتثبيت البرامج الأساسية.</p>
+                    </div>
+                    <span class="action-button">اضغط هنا لطلب الصيانة</span>
+                </div>
+            </a>
+            
+            <a href="https://forms.gle/xns5cXJLjD8x14kQ7" target="_blank" class="service-link">
+                <div class="service-card">
+                    <div class="card-cover card-cover-5"></div>
+                    <div>
+                        <h3>دعم أجهزة آيفون (حل مشكلة الآي كلاود والبرامج)</h3>
+                        <p>تنزيل برامج آيفون وخدمات فتح وإدارة وتأمين حسابات آي كلاود.</p>
+                    </div>
+                    <span class="action-button">اضغط هنا لحل مشكلة الآيفون</span>
+                </div>
+            </a>
+            
+        </div>
+    </section>
+
+    <section id="why-us" class="why-us-container">
+        <h2>لماذا تختار *المهندس صدام تكنلونجيا*؟</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h4>✅ خبرة محلية في أبشة</h4>
+                <p>فهم عميق للاحتياجات التقنية في السوق المحلي وخدمة سريعة.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🛡 ضمان الجودة</h4>
+                <p>نقدم ضمانًا على جميع أعمال الصيانة والبرمجة لراحة بالك.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🚀 سرعة الأداء</h4>
+                <p>التزام بالانتهاء من المهام في أسرع وقت ممكن وبأعلى دقة.</p>
+            </div>
+            <div class="feature-card">
+                <h4>🤝 دعم فني متميز</h4>
+                <p>فريقنا مستعد لتقديم الدعم والمشورة بعد تنفيذ الخدمة.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-info">
+        <h2>📞 اتصل بنا</h2>
+        <p>الموقع: *أبشة، تشاد*</p>
+        <div class="phones">
+            <p>
+                <strong>الرئيسي: +235 99 13 13 25</strong>
+                <a href="tel:+23599131325" class="contact-link">📞 اتصال مباشر</a> 
+                <a href="https://wa.me/23599131325" target="_blank" class="whatsapp-link">💬 واتساب مباشر</a>
+            </p>
+            <p>
+                <strong>الدعم: +235 92 06 52 15</strong>
+                <a href="tel:+23592065215" class="contact-link">📞 اتصال مباشر</a> 
+                <a href="https://wa.me/23592065215" target="_blank" class="whatsapp-link">💬 واتساب مباشر</a>
+            </p>
+            <p>
+                <strong>الإدارة: +235 66 51 27 53</strong>
+                <a href="tel:+23566512753" class="contact-link">📞 اتصال مباشر</a> 
+                <a href="https://wa.me/23566512753" target="_blank" class="whatsapp-link">💬 واتساب مباشر</a>
+            </p>
+        </div>
+        <h3>إدارة: صدام عبد الله عمر</h3>
+    </section>
+
+    <footer>
+        <p>مؤسسة أبناء عبد الله عمر للتجارة العامة</p>
+        <p>&copy; جميع الحقوق محفوظة 2025.</p>
+        <p class="developer-credit">تم تطويره بواسطة أحمد تكنولوجيا</p>
+    </footer>
+    
+    <script>
+        // التمرير الناعم لجميع الروابط الداخلية
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (targetId.startsWith('#') && targetId.length > 1) {
+                    e.preventDefault();
+                    document.querySelector(targetId).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
